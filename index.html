@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register — Agrasen Bhawan Guest House</title>
+  <style>
+    * { box-sizing: border-box; margin:0; padding:0; font-family: Arial, sans-serif; }
+    body { background:#f4f4f4; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+    .container { background:#fff; width:100%; max-width:420px; padding:28px; border-radius:10px; box-shadow:0 6px 24px rgba(0,0,0,0.08); }
+    h2 { text-align:center; margin-bottom:18px; color:#2f2f2f; }
+    .form-group { margin-bottom:14px; }
+    label { display:block; margin-bottom:6px; color:#444; font-weight:600; font-size:14px; }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="password"] {
+      width:100%; padding:10px 12px; border-radius:6px; border:1px solid #ddd; font-size:15px;
+    }
+    input:focus { outline:none; border-color:#2e8b57; box-shadow:0 0 0 3px rgba(46,139,87,0.06); }
+    .checkbox-group { display:flex; gap:8px; align-items:center; margin-bottom:12px; }
+    .submit-btn { width:100%; background:#2e8b57; color:#fff; border:none; padding:12px; border-radius:8px; font-size:16px; cursor:pointer; }
+    .submit-btn:hover { background:#277349; }
+    .login-link { text-align:center; margin-top:12px; font-size:14px; }
+    .login-link a { color:#2e8b57; text-decoration:none; }
+    .note { font-size:12px; color:#666; margin-bottom:8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Create Account</h2>
+
+    <!-- Netlify-ready form -->
+    <form id="registrationForm"
+          name="RegistrationForm"
+          method="POST"
+          action="/thank-you/"
+          data-netlify="true"
+          data-netlify-honeypot="bot-field"
+          novalidate>
+
+      <!-- Netlify required hidden -->
+      <input type="hidden" name="form-name" value="RegistrationForm">
+
+      <!-- Honeypot for bots -->
+      <p style="display:none;">
+        <label>Don't fill this if you're human: <input name="bot-field" /></label>
+      </p>
+
+      <div class="form-group">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" name="fullName" type="text" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+      </div>
+
+      <!-- Password fields are present for UX but DO NOT have a name attribute,
+           so they will NOT be submitted to Netlify or included in emails. -->
+      <div class="note">Passwords are used only for local validation. Do not rely on this for real authentication — use an auth service for production.</div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" minlength="6" autocomplete="new-password" required>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input id="confirmPassword" type="password" autocomplete="new-password" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210">
+      </div>
+
+      <div class="form-group">
+        <label for="dob">Date of Birth</label>
+        <input id="dob" name="dob" type="date">
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="terms" name="terms_checkbox" required>
+        <label for="terms">I agree to the Terms and Conditions</label>
+      </div>
+
+      <button class="submit-btn" type="submit">Register</button>
+
+      <div class="login-link">
+        <p>Already have an account? <a href="#">Login here</a></p>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Client-side validation + Netlify-friendly submission
+    (function () {
+      const form = document.getElementById('registrationForm');
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        // Get values for validation (passwords are not named so won't be sent)
+        const pw = document.getElementById('password').value.trim();
+        const cpw = document.getElementById('confirmPassword').value.trim();
+        const terms = document.getElementById('terms').checked;
+
+        // Basic validation
+        if (pw.length < 6) {
+          alert('Password must be at least 6 characters.');
+          return;
+        }
+        if (pw !== cpw) {
+          alert('Passwords do not match.');
+          return;
+        }
+        if (!terms) {
+          alert('Please accept the Terms and Conditions.');
+          return;
+        }
+
+        // Optional: optionally hash password client-side or call an auth provider here
+        // NOTE: we intentionally do NOT include password in the submission to Netlify.
+        // If you need real registration, integrate with a proper auth system (Firebase/Auth0/Netlify Identity).
+
+        // Submit normally so Netlify picks up the POST
+        form.submit();
+      });
+    })();
+  </script>
+</body>
+</html>
